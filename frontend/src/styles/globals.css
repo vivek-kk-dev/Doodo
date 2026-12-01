@@ -1,0 +1,163 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+:root {
+  /* Doodo Brand Palette: Navy #172B55 | Teal #078B96 | Purple #813FA5 | Lavender #EEE8FA */
+  --brand-navy: 221 57% 21%;
+  --brand-teal: 185 91% 31%;
+  --brand-purple: 279 45% 45%;
+  --brand-lavender: 260 67% 95%;
+
+  /* Light Theme — Warm-white, crisp white cards, soft lavender containers, navy structure */
+  --background: 252 33% 98%;
+  --foreground: 221 57% 17%;
+  --card: 0 0% 100%;
+  --card-foreground: 221 57% 17%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 221 57% 17%;
+  --primary: 221 57% 21%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 260 67% 95%;
+  --secondary-foreground: 221 57% 21%;
+  --muted: 240 20% 95%;
+  --muted-foreground: 221 18% 45%;
+  --accent: 260 60% 94%;
+  --accent-foreground: 221 57% 21%;
+  --destructive: 0 65% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 228 22% 89%;
+  --input: 228 20% 85%;
+  --ring: 221 57% 28%;
+  --radius: 0.75rem;
+
+  /* Supporting accents mapped harmoniously to Doodo identity */
+  --dusty-rose: 345 45% 68%;
+  --sage: 185 55% 42%;
+  --powder-blue: 221 48% 68%;
+  --lavender: 279 45% 45%;
+  --apricot: 260 67% 92%;
+  --amber: 279 45% 45%;
+
+  --sidebar: 0 0% 100%;
+  --sidebar-foreground: 221 57% 17%;
+  --sidebar-border: 228 22% 89%;
+  --sidebar-accent: 260 60% 94%;
+  --sidebar-accent-foreground: 221 57% 21%;
+}
+
+.dark {
+  /* Doodo Dark Theme — Deep navy & charcoal layers, muted teal & purple, soft lavender-tinted surfaces */
+  --brand-navy: 222 72% 68%;
+  --brand-teal: 185 72% 48%;
+  --brand-purple: 279 56% 66%;
+  --brand-lavender: 258 28% 20%;
+
+  --background: 223 36% 9%;
+  --foreground: 240 20% 95%;
+  --card: 223 31% 13%;
+  --card-foreground: 240 20% 95%;
+  --popover: 223 31% 15%;
+  --popover-foreground: 240 20% 95%;
+  --primary: 222 72% 68%;
+  --primary-foreground: 223 45% 11%;
+  --secondary: 258 28% 20%;
+  --secondary-foreground: 255 45% 92%;
+  --muted: 223 25% 17%;
+  --muted-foreground: 224 16% 68%;
+  --accent: 258 26% 21%;
+  --accent-foreground: 240 20% 96%;
+  --destructive: 0 62% 58%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 223 22% 22%;
+  --input: 223 22% 24%;
+  --ring: 222 72% 68%;
+
+  --dusty-rose: 345 42% 62%;
+  --sage: 185 55% 48%;
+  --powder-blue: 222 60% 66%;
+  --lavender: 279 56% 66%;
+  --apricot: 258 28% 22%;
+  --amber: 279 56% 66%;
+
+  --sidebar: 223 34% 11%;
+  --sidebar-foreground: 240 20% 95%;
+  --sidebar-border: 223 22% 22%;
+  --sidebar-accent: 258 26% 21%;
+  --sidebar-accent-foreground: 240 20% 95%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply min-h-screen bg-background text-foreground antialiased;
+    margin: 0;
+    font-family:
+      "DM Sans", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+    font-feature-settings: "cv11", "ss01";
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.4);
+}
+
+:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+::selection {
+  background: hsl(var(--brand-teal) / 0.18);
+  color: hsl(var(--foreground));
+}
