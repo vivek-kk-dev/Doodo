@@ -2,7 +2,8 @@ export const APP_NAME = "Doodo";
 export const APP_TAGLINE = "Your personal calendar, diary and memory archive.";
 export const APP_VERSION = "1.0.0";
 
-export const API_BASE_URL = "/api/v1";
+export const API_BASE_URL =
+  import.meta.env?.VITE_API_URL?.replace(/\/+$/, "") || "/api/v1";
 
 export const ROUTES = {
   HOME: "/",

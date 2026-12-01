@@ -11,10 +11,12 @@ import type {
 
 const REFRESH_COOKIE = "pms_refresh_token";
 
+const isProd = process.env.NODE_ENV === "production";
+
 const cookieOptions = {
   httpOnly: true,
-  secure: process.env.NODE_ENV === "production",
-  sameSite: "strict" as const,
+  secure: isProd,
+  sameSite: (isProd ? "none" : "strict") as "none" | "strict",
   path: "/api/v1/auth",
   maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
 };

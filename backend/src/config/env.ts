@@ -6,7 +6,19 @@ dotenv.config();
 const envSchema = z.object({
   NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
   PORT: z.coerce.number().default(4000),
-  FRONTEND_URL: z.string().url().default("http://localhost:5173"),
+  FRONTEND_URL: z
+    .string()
+    .min(1)
+    .default("http://localhost:5173")
+    .refine(
+      (val) =>
+        val
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .every((u) => z.string().url().safeParse(u).success),
+      "FRONTEND_URL must be a valid URL or comma-separated list of URLs"
+    ),
   DATABASE_URL: z.string().min(1, "DATABASE_URL is required"),
   JWT_SECRET: z.string().min(32, "JWT_SECRET must be at least 32 characters"),
   JWT_REFRESH_SECRET: z.string().min(32, "JWT_REFRESH_SECRET must be at least 32 characters"),
